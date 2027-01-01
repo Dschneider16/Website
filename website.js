@@ -1,6 +1,4 @@
 document.addEventListener('DOMContentLoaded', function() {
-    // Show contact section by default when page loads (CSS does this)
-    
     const navLinks = document.querySelectorAll('nav ul li a');
     navLinks.forEach(link => {
         link.addEventListener('click', function(e) {
@@ -10,17 +8,10 @@ document.addEventListener('DOMContentLoaded', function() {
             const targetId = this.getAttribute('href').substring(1);
             const targetSection = document.getElementById(targetId);
             if (targetSection) {
-                // Hide all sections first for tab-like behavior
-                const allSections = document.querySelectorAll('.section');
-                allSections.forEach(function(section) {
-                    section.classList.add('hidden');
-                });
-                // Show the target section
-                targetSection.classList.remove('hidden');
-                // Smooth scroll into view
-                setTimeout(function() {
-                    targetSection.scrollIntoView({ behavior: 'smooth' });
-                }, 50);
+                targetSection.scrollIntoView({ behavior: 'smooth' });
+                
+                // Update URL hash for bookmarking
+                history.pushState(null, null, '#' + targetId);
             }
         });
     });
@@ -31,17 +22,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const targetId = window.location.hash.substring(1);
             const targetSection = document.getElementById(targetId);
             if (targetSection) {
-                // Hide all sections first
-                const allSections = document.querySelectorAll('.section');
-                allSections.forEach(function(section) {
-                    section.classList.add('hidden');
-                });
-                // Show the target section
-                targetSection.classList.remove('hidden');
-                // Smooth scroll into view
-                setTimeout(function() {
-                    targetSection.scrollIntoView({ behavior: 'smooth' });
-                }, 50);
+                targetSection.scrollIntoView({ behavior: 'smooth' });
             }
         }
     };
@@ -58,17 +39,4 @@ document.addEventListener('DOMContentLoaded', function() {
             });
         }
     };
-});
-
-// Add .hidden class dynamically instead of using CSS .section display:none
-// Override the #contact default display: block with JavaScript after initial load
-window.addEventListener('load', function() {
-    const contactSection = document.getElementById('contact');
-    if (contactSection) {
-        // Remove inline style that CSS would set via !important
-        let style = window.getComputedStyle(contactSection);
-        if (style.display === 'block') {
-            contactSection.style.display = 'none';
-        }
-    }
 });
