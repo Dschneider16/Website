@@ -98,6 +98,34 @@ main {
     border-top: 3px solid #ef4444;
 }
 
+/* Profile Photo Section */
+.profile-photo-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 40px;
+    background-color: #fffbeb;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(245, 158, 11, 0.1);
+    border-top: 3px solid #fed7aa;
+}
+
+.profile-photo-container img {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid #fffbeb;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.photo-placeholder {
+    margin-top: 30px;
+    color: #92400e;
+    font-size: 1rem;
+    font-style: italic;
+}
+
 .section:last-of-type {
     margin-bottom: 20vh;
 }
