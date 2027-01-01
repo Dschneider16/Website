@@ -5,7 +5,7 @@ body {
     background-color: #f8f9fa;
     color: #2d3748;
     line-height: 1.6;
-    overflow-x: hidden; /* Prevent horizontal scrollbar from sidebar */
+    overflow: hidden; /* Prevent horizontal scrollbar from sidebar */
 }
 
 /* Header - stays at top (outside scrollable area) */
@@ -13,6 +13,7 @@ header {
     background:  #3b82f6;
     color: #fff;
     padding: 2em 0;
+    display: flex;
 }
 
 .header-content {
