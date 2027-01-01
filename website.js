@@ -8,10 +8,16 @@ document.addEventListener('DOMContentLoaded', function() {
             const targetId = this.getAttribute('href').substring(1);
             const targetSection = document.getElementById(targetId);
             if (targetSection) {
-                targetSection.scrollIntoView({ behavior: 'smooth' });
-                
-                // Update current URL hash for bookmarking
-                history.pushState(null, null, '#' + targetId);
+                // Hide all sections first for tab-like behavior
+                document.querySelectorAll('.section').forEach(function(section) {
+                    section.style.display = 'none';
+                });
+                // Show the target section
+                targetSection.style.display = 'block';
+                // Smooth scroll into view
+                setTimeout(function() {
+                    targetSection.scrollIntoView({ behavior: 'smooth' });
+                }, 100);
             }
         });
     });
@@ -22,7 +28,16 @@ document.addEventListener('DOMContentLoaded', function() {
             const targetId = window.location.hash.substring(1);
             const targetSection = document.getElementById(targetId);
             if (targetSection) {
-                targetSection.scrollIntoView({ behavior: 'smooth' });
+                // Hide all sections first
+                document.querySelectorAll('.section').forEach(function(section) {
+                    section.style.display = 'none';
+                });
+                // Show the target section
+                targetSection.style.display = 'block';
+                // Smooth scroll into view
+                setTimeout(function() {
+                    targetSection.scrollIntoView({ behavior: 'smooth' });
+                }, 100);
             }
         }
     };
