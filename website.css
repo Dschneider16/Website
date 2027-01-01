@@ -99,7 +99,12 @@ main {
 }
 
 .section:last-of-type {
-    margin-bottom: 0;
+    margin-bottom: 20vh;
+}
+
+/* Add extra bottom padding to Professional Summary section */
+#summary {
+    padding-bottom: 60px !important;
 }
 
 /* Skills Section */
@@ -233,6 +238,11 @@ footer {
     position: fixed;
     bottom: 0;
     width: calc(100% - 260px);
+}
+
+/* Add spacing above footer to prevent content cutoff */
+main {
+    margin-bottom: 40px !important; /* Space for fixed footer */
 }
 
 /* Smooth scrolling */
