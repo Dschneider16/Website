@@ -39,27 +39,53 @@ header h1 {
     opacity: 0.9;
 }
 
-/* Sidebar Navigation */
-.navbar {
+/* Main wrapper - Flexbox for navbar and main content side by side */
+.Maincontent {
+    display: flex;
+    width: 100%;
+}
+
+/* Sidebar Navigation - takes up 10% of the space */
+.Maincontent nav {
     position: fixed;
     left: 0;
     top: 68px;
     bottom: 60px;
-    width: 240px;
+    width: 240px; /* 10% of ~2400px viewport */
     background: linear-gradient(180deg, #1e3a8a 0%, #475569 100%);
     padding: 20px 15px;
     z-index: 1000;
 }
 
-.navbar ul {
+.Maincontent nav ul {
     list-style-type: none;
     margin: 0;
     padding: 0;
 }
 
-.navbar ul li a::before {
+.Maincontent nav ul li a::before,
+.Maincontent nav ul li a::after {
     /* Remove any bullet point effect */
     content: "";
+}
+
+/* Main content area - takes up remaining 90% */
+.Maincontent main {
+    margin-left: 260px;
+    padding: 40px 50px;
+    min-height: calc(100vh - 368px);
+    flex: 1; /* Takes remaining space (90%) */
+}
+
+/* Add top padding to sections to account for header and sidebar */
+#profile {
+    padding-top: 120px !important;
+}
+
+/* Add bottom spacing to prevent footer overlap */
+#summary {
+    margin-bottom: 40px;
+    padding-bottom: 60px !important;
 }
 
 .navbar ul li a {
@@ -154,6 +180,14 @@ main::before {
 /* Add extra bottom padding to Professional Summary section */
 #summary {
     padding-bottom: 60px !important;
+}
+
+/* Visual separator between sidebar and main content - subtle line at the top of main */
+main::after {
+    content: "";
+    display: block;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
 }
 
 /* Skills Section */
