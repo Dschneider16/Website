@@ -4,10 +4,17 @@ document.addEventListener('DOMContentLoaded', function() {
         link.addEventListener('click', function(e) {
             e.preventDefault();
             const targetId = this.getAttribute('href').substring(1);
-            document.querySelectorAll('section').forEach(section => {
-                section.style.display = 'none';
+            
+            // Hide all sections
+            document.querySelectorAll('.hidden-section').forEach(function(section) {
+                section.classList.remove('active');
             });
-            document.getElementById(targetId).style.display = 'block';
+            
+            // Show the target section
+            const targetSection = document.getElementById(targetId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
         });
     });
 });
