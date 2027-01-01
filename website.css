@@ -171,16 +171,10 @@ footer {
     color: #666;
 }
 
-/* All sections are hidden by default, only one shown at a time */
+/* All sections are hidden by default, only one shown at a time via JS */
 .section {
     display: none;
 }
-
-#contact { display: block; } /* Contact section visible by default */
-#skills { display: block; }  /* Skills section */
-#experience { display: block; }  /* Experience section */
-#leadership { display: block; }  /* Leadership section */
-#education { display: block; }  /* Education section */
 
 /* Smooth scrolling */
 html {
