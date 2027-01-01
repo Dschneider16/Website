@@ -43,10 +43,10 @@ header h1 {
 .navbar {
     position: fixed;
     left: 0;
-    top: 0;
-    bottom: 0;
+    top: 68px;
+    bottom: 60px;
     width: 240px;
-    background: linear-gradient(180deg, #1e3a8a 0%, #6b7280 100%);
+    background: linear-gradient(180deg, #1e3a8a 0%, #475569 100%);
     padding: 20px 15px;
     z-index: 1000;
 }
@@ -57,9 +57,9 @@ header h1 {
     padding: 0;
 }
 
-.navbar ul li {
-    display: block;
-    margin-bottom: 5px;
+.navbar ul li a::before {
+    /* Remove any bullet point effect */
+    content: "";
 }
 
 .navbar ul li a {
@@ -69,15 +69,16 @@ header h1 {
     border-radius: 6px;
     transition: all 0.3s ease;
     font-size: 1rem;
+    /* No bullets - use solid blocks instead */
 }
 
 .navbar ul li a:hover {
-    background-color: #3b82f6;
+    background-color: rgba(59, 130, 246, 0.8);
     color: #fff;
 }
 
 .navbar ul li a.active {
-    background-color: #3b82f6;
+    background-color: rgba(59, 130, 246, 0.9);
     color: #fff;
     border-left: 4px solid #60a5fa;
 }
@@ -87,6 +88,23 @@ main {
     margin-left: 260px;
     padding: 40px 50px;
     min-height: calc(100vh - 368px);
+}
+
+/* Ensure main content has proper spacing from the sidebar */
+main::before {
+    content: "";
+    display: block;
+}
+
+/* Add top padding to sections to account for header and sidebar */
+#profile {
+    padding-top: 120px !important;
+}
+
+/* Add bottom spacing to prevent footer overlap */
+#summary {
+    margin-bottom: 40px;
+    padding-bottom: 60px !important;
 }
 
 .section {
