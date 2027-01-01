@@ -10,7 +10,7 @@ body {
 
 /* Header - stays at top (outside scrollable area) */
 header {
-    background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+    background:  #3b82f6;
     color: #fff;
     padding: 2em 0;
 }
@@ -48,17 +48,19 @@ header h1 {
 
 /* Sidebar Navigation - stays at left, outside main scroll area */
 .Maincontent nav {
-    width: 240px; /* 10% of ~2400px viewport */
-    background: linear-gradient(180deg, #1e3a8a 0%, #475569 100%);
+     position: fixed;
+    height: 69vh;
+    width: 10%;
+    background: linear-gradient(180deg, #1e3a8a 0%, #333 100%);
     padding: 20px 15px;
     z-index: 1000;
-    flex-shrink: 0; /* Don't shrink, maintain size */
 }
 
 .Maincontent nav ul {
     list-style-type: none;
     margin: 0;
     padding: 0;
+    font-color: #fff;
 }
 
 .Maincontent nav ul li a::before,
@@ -69,10 +71,12 @@ header h1 {
 
 /* Main content area - inside scrollable container, takes remaining space */
 .Maincontent main {
+      overflow: scroll;
     margin-left: 260px;
+    height: 72vh;
     padding: 40px 50px;
-    min-height: calc(100vh - 368px);
-    flex: 1; /* Takes remaining space (90%) */
+    /* min-height: calc(100vh - 368px); */
+    flex: 1;
 }
 
 /* Add top padding to sections to account for header and sidebar */
