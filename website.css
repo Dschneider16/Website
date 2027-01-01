@@ -43,10 +43,10 @@ header h1 {
 .navbar {
     position: fixed;
     left: 0;
-    top: 68px;
-    bottom: 60px;
+    top: 0;
+    bottom: 0;
     width: 240px;
-    background-color: #1a202c;
+    background: linear-gradient(180deg, #1e3a8a 0%, #6b7280 100%);
     padding: 20px 15px;
     z-index: 1000;
 }
@@ -95,7 +95,10 @@ main {
     padding: 2.5vh 40px;
     border-radius: 12px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
-    border-top: 3px solid #ef4444;
+}
+
+.section.has-bottom-border {
+    border-bottom: 3px solid #ef4444;
 }
 
 /* Profile Photo Section */
@@ -156,7 +159,7 @@ main {
     margin-bottom: 18px;
     font-size: 1.2rem;
     padding-bottom: 15px;
-    border-bottom: 2px solid #bfdbfe;
+    /* border-bottom removed - borders only between sections */
 }
 
 .skill-category ul {
@@ -184,7 +187,7 @@ main {
     margin-bottom: 12px;
     font-size: 1.5rem;
     padding-bottom: 10px;
-    border-bottom: 2px solid #fed7aa;
+    /* border-bottom removed - borders only between sections */
 }
 
 .experience-card .company {
@@ -192,7 +195,7 @@ main {
     font-style: italic;
     margin-bottom: 20px;
     padding-bottom: 8px;
-    border-bottom: 1px dashed #fde68a;
+    /* border-bottom removed */
 }
 
 .experience-card ul {
