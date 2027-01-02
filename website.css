@@ -73,7 +73,7 @@ header h1 {
 /* Main content area - inside scrollable container, takes remaining space */
 .Maincontent main {
       overflow: scroll;
-    height: 72vh;
+    height: 62vh;
     padding: 40px 50px;
     /* min-height: calc(100vh - 368px); */
     flex: 1;
