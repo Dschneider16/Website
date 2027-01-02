@@ -10,10 +10,11 @@ body {
 
 /* Header - stays at top (outside scrollable area) */
 header {
-    background:  #3b82f6;
+     background: #3b82f6;
     color: #fff;
     padding: 2em 0;
     display: flex;
+    height: 19vh;
 }
 
 .header-content {
@@ -49,7 +50,6 @@ header h1 {
 
 /* Sidebar Navigation - stays at left, outside main scroll area */
 .Maincontent nav {
-     position: fixed;
     height: 69vh;
     width: 10%;
     background: linear-gradient(180deg, #1e3a8a 0%, #333 100%);
